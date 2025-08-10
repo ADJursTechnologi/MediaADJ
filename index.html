@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media ADJ - Estrategias de Marketing Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-color: #1f2937;
+            --light-bg: #f9fafb;
+            --dark-bg: #111827;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 100;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; /* Centrado vertical y horizontal */
+            text-align: center; /* Alineación de texto central */
+            padding: 0 5%; /* Padding lateral responsivo */
+            background: 
+                linear-gradient(rgba(37, 99, 235, 0.8), rgba(30, 64, 175, 0.9)),
+                url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') center/cover no-repeat;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 40px;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            width: 100%; /* Ocupa todo el ancho disponible */
+            z-index: 1;
+            padding: 0 20px; /* Padding interno para móviles */
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem); /* Tamaño responsivo */
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin: 0 auto 2.5rem; /* Centrado con margen automático */
+            max-width: 600px; /* Ancho máximo controlado */
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        /* Botones CTA mejorados */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: white; /* Fondo blanco */
+            color: var(--primary-color); /* Texto azul */
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+
+        .cta-button.outline {
+            background-color: transparent; /* Fondo transparente */
+            color: white; /* Texto blanco */
+            border: 2px solid white; /* Borde blanco delgado */
+            box-shadow: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button.outline:hover {
+            background-color: white; /* Fondo blanco al hover */
+            color: var(--primary-color); /* Texto azul al hover */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Ajustes para móvil */
+        @media (max-width: 768px) {
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .cta-button, 
+            .cta-button.outline {
+                width: 100%;
+                max-width: 250px;
+                margin: 0 !important;
+            }
+        }
+        
+        /* Ajustes responsivos */
+        @media (max-width: 768px)
+        {
+        .hero {
+            padding: 0 10px;
+            height: 90vh;
+        }}
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-color);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            color: #6b7280;
+            font-size: 18px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-color);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .service-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .service-description {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 100px 10%;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .stat-item {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+        
+        /* Process Section */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px;
+            height: 100%;
+            width: 2px;
+            background-color: var(--accent-color);
+            z-index: 1;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            flex-grow: 1;
+        }
+        
+        .step-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        
+        .step-description {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: white;
+            padding: 100px 10%;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            position: relative;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            color: var(--text-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            margin-right: 15px;
+            overflow: hidden;
+        }
+        
+        .author-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 10%;
+            background-color: var(--light-bg);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info {
+            padding: 60px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .contact-form {
+            padding: 60px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 80px 10% 40px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-logo span {
+            color: var(--accent-color);
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 5%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section {
+                padding: 80px 5%;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .cta-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cta-button.outline {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <nav class="navbar">
+            <div class="logo">Media <span>ADJ</span></div>
+            <ul class="nav-links">
+                <li><a href="#services">Servicios</a></li>
+                <li><a href="#process">Proceso</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <div class="hero-content">
+            <p class="hero-subtitle">Marketing Digital Estratégico</p>
+            <h1 class="hero-title">Haz crecer tu marca en digital</h1>
+            <p class="hero-description">
+                Creamos campañas de marketing digital que generan resultados medibles. 
+                Desde redes sociales hasta SEO, te ayudamos a conectar con tu audiencia.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="cta-button">Contactar ahora</a>
+                <a href="#services" class="cta-button outline">Ver servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-subtitle">
+            Ofrecemos soluciones integrales de marketing digital diseñadas para 
+            impulsar el crecimiento de tu negocio en el mundo digital.
+        </p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3 class="service-title">Publicidad Digital</h3>
+                <p class="service-description">
+                    Campañas en Google Ads, Facebook Ads y LinkedIn Ads optimizadas 
+                    para maximizar tu retorno de inversión y alcanzar a tu audiencia ideal.
+                </p>
+                <a href="https://adjurstechnologi.github.io/MediaADJurs1ADJ" class="cta-button" style="padding: 10px 20px; font-size: 14px;">Saber más</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 class="service-title">SEO & Posicionamiento</h3>
+                <p class="service-description">
+                    Optimización de tu sitio web para motores de búsqueda, aumentando 
+                    tu visibilidad orgánica y atrayendo tráfico de calidad.
+                </p>
+                <a href="https://adjurstechnologi.github.io/Media2" class="cta-button" style="padding: 10px 20px; font-size: 14px;">Saber más</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3 class="service-title">Redes Sociales</h3>
+                <p class="service-description">
+                    Gestión profesional de tus redes sociales con contenido estratégico 
+                    que aumenta el engagement y construye comunidad alrededor de tu marca.
+                </p>
+                <a href="https://adjurstechnologi.github.io/MediaADJurs3ADJ" class="cta-button" style="padding: 10px 20px; font-size: 14px;">Saber más</a>
+            </div>            
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <h3 class="service-title">Contenido Creativo</h3>
+                <p class="service-description">
+                    Producción de contenido de alta calidad para blogs, videos y redes 
+                    sociales que cuenta la historia de tu marca y atrae a tu audiencia.
+                </p>
+                <a href="https://adjurstechnologi.github.io/MediaADJurs4ADJ" class="cta-button" style="padding: 10px 20px; font-size: 14px;">Saber más</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="service-title">Analítica Web</h3>
+                <p class="service-description">
+                    Monitoreo y análisis de datos para medir el rendimiento de tus 
+                    campañas y tomar decisiones basadas en datos concretos.
+                </p>
+                <a href="https://adjurstechnologi.github.io/MediaADJurs5" class="cta-button" style="padding: 10px 20px; font-size: 14px;">Saber más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process">
+        <h2 class="section-title">Nuestro Proceso de Trabajo</h2>
+        <p class="section-subtitle">
+            Un enfoque estratégico y metódico para garantizar el éxito de cada campaña de marketing digital.
+        </p>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">Descubrimiento y Análisis</h3>
+                    <p class="step-description">
+                        Comprendemos tu negocio, objetivos y audiencia a través de investigación 
+                        y análisis de datos para crear una estrategia personalizada.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">Desarrollo de Estrategia</h3>
+                    <p class="step-description">
+                        Creamos un plan detallado con objetivos claros, KPIs y tácticas 
+                        específicas para cada canal digital relevante para tu negocio.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">Implementación</h3>
+                    <p class="step-description">
+                        Ejecutamos la estrategia con contenido de alta calidad, campañas 
+                        optimizadas y gestión profesional de todos los canales digitales.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">Monitoreo y Optimización</h3>
+                    <p class="step-description">
+                        Analizamos continuamente el rendimiento, realizamos ajustes en tiempo 
+                        real y optimizamos las campañas para maximizar resultados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Listo para transformar tu marketing digital?</h2>
+        <p class="section-subtitle">
+            Contáctanos para una consulta gratuita y descubre cómo podemos ayudarte a alcanzar tus objetivos.
+        </p>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Información de contacto</h3>
+                <p style="margin-bottom: 30px; opacity: 0.9;">
+                    Estamos aquí para responder tus preguntas y crear soluciones personalizadas para tu negocio.
+                </p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Oficina Principal</h4>
+                        <p>No tiene</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Teléfono</h4>
+                        <p><a href="tel:098 937 0754">098 937 0754</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Email</h4>
+                        <p><a href="mailto:adjursgroup@gmail.com">adjursgroup@gmail.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h4>Horario de atención</h4>
+                        <p>Lunes a Viernes: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form" action="https://formsubmit.co/info@mediaadj.com" method="POST">
+                <input type="hidden" name="_subject" value="Nuevo mensaje desde Media ADJ">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://tudominio.com/gracias.html">
+                <input type="text" name="_honey" style="display:none">
+                
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="company">Empresa</label>
+                    <input type="text" id="company" name="company">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service">Servicio de interés</label>
+                    <select id="service" name="service">
+                        <option value="" disabled selected>Selecciona un servicio</option>
+                        <option value="publicidad">Publicidad Digital</option>
+                        <option value="seo">SEO & Posicionamiento</option>
+                        <option value="redes">Redes Sociales</option>
+                        <option value="email">Email Marketing</option>
+                        <option value="contenido">Contenido Creativo</option>
+                        <option value="analitica">Analítica Web</option>
+                        <option value="multiple">Varios Servicios</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Cuéntanos sobre tu proyecto</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Enviar mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <a href="#" class="footer-logo">Media <span>ADJ</span></a>
+                <p>
+                    Especialistas en marketing digital que combinan creatividad con análisis 
+                    de datos para generar resultados excepcionales para tu marca.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/adjurs._.not?igsh=MWJ5cXIwOHlnMjdvZA==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/AdjursG" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="https://adjurstechnologi.github.io/MediaADJ1">Publicidad Digital</a></li>
+                    <li><a href="#">SEO & Posicionamiento</a></li>
+                    <li><a href="#">Redes Sociales</a></li>
+                    <li><a href="#">Email Marketing</a></li>
+                    <li><a href="#">Contenido Creativo</a></li>
+                    <li><a href="#">Analítica Web</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Enlaces</h3>
+                <ul>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#process">Proceso</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                    <li><a href="https://adrielduran.github.io/legal">Legal</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="https://adjurstechnologi.github.io/blogADJ">Blog</a></li>
+                    <li><a href="https://adjurstechnologi.github.io/gu-aADJ">Guías</a></li>
+                    <li><a href="https://adjurstechnologi.github.io/HerramientasADJ">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> ADJurs Group. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission (in a real scenario, this would be handled by FormSubmit)
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Enviado';
+                setTimeout(() => {
+                    submitBtn.innerHTML = 'Enviar mensaje';
+                    submitBtn.disabled = false;
+                    
+                    // Show success message
+                    alert('¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.');
+                    this.reset();
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
